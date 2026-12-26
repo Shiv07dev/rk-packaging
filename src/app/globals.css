@@ -1,0 +1,104 @@
+@import "tailwindcss";
+
+@theme inline {
+  /* Brand Palette — exact sampled tones from official RK Packaging logo (#474640 & #be9f7a) */
+  --color-ink: #171614;
+  --color-charcoal: #21201d;
+  --color-charcoal-soft: #474640;
+  --color-charcoal-muted: #5d5a52;
+
+  --color-ivory: #f6f2ec;
+  --color-ivory-deep: #ece6dc;
+  --color-sand: #dfd7ca;
+  --color-stone: #cac0b0;
+
+  --color-kraft: #9c7954;
+  --color-kraft-deep: #7a5c3d;
+
+  --color-gold: #be9f7a;
+  --color-gold-bright: #cfa876;
+  --color-gold-muted: #9e815e;
+
+  /* Typography */
+  --font-sans: var(--font-jakarta), ui-sans-serif, system-ui, -apple-system, sans-serif;
+  --font-serif: var(--font-instrument-serif), ui-serif, Georgia, serif;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    background-color: var(--color-ivory);
+    color: var(--color-ink);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    overflow-x: clip;
+  }
+
+  body {
+    overflow-x: clip;
+    font-feature-settings: "ss01" on, "cv01" on;
+  }
+
+  ::selection {
+    background-color: var(--color-gold);
+    color: var(--color-ink);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-gold-bright);
+    outline-offset: 3px;
+  }
+}
+
+/* Subtle paper grain overlay for tactile packaging feel */
+.paper-grain {
+  background-image: radial-gradient(rgba(23, 21, 19, 0.04) 1px, transparent 0);
+  background-size: 24px 24px;
+}
+
+.paper-grain-dark {
+  background-image: radial-gradient(rgba(189, 155, 114, 0.06) 1px, transparent 0);
+  background-size: 28px 28px;
+}
+
+/* Architectural hairline divider */
+.hairline-dark {
+  border-color: rgba(246, 242, 236, 0.14);
+}
+
+.hairline-light {
+  border-color: rgba(23, 21, 19, 0.12);
+}
+
+/* Editorial underline hover transition */
+.editorial-link {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+}
+
+.editorial-link::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: -3px;
+  height: 1px;
+  width: 100%;
+  background: currentColor;
+  transform: scaleX(0);
+  transform-origin: right;
+  transition: transform 0.38s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.editorial-link:hover::after,
+.editorial-link:focus-visible::after {
+  transform: scaleX(1);
+  transform-origin: left;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
